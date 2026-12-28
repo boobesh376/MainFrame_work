@@ -1,0 +1,19 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. MASK01.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+
+       01 WS-ACCOUNT PIC X(10).
+       01 WS-MASKED  PIC X(10).
+
+       PROCEDURE DIVISION.
+
+           ACCEPT WS-ACCOUNT
+
+           MOVE "******" TO WS-MASKED(1:6)
+           MOVE WS-ACCOUNT(7:4) TO WS-MASKED(7:4)
+
+           DISPLAY "ACCOUNT NUMBER: " WS-MASKED
+
+           STOP RUN.
